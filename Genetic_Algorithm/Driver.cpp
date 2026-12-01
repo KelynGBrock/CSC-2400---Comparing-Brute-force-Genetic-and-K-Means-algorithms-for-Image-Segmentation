@@ -125,13 +125,15 @@ int main(int argc, char* argv[])
     }
     const Chromosome& best = *max_element(pop.begin(), pop.end(), [](const Chromosome& a, const Chromosome& b) {return a.fitness < b.fitness;});
 
-    //Paint every pixel with its nearest centroid color
+    //Paint every pixel with its nearest centroid color along with calculate SSE
+    double SSE = 0.0;
     Image out = img;
     for (size_t p = 0; p < n_pixels; p++)
     {
         Color px = {float(img.data[p*3]), float(img.data[p*3 + 1]), float(img.data[p*3 + 2])};
         float d;
         const Color& c = best.centroids[nearest(px, best.centroids, d)];
+        SSE += d;
         for (int i = 0; i < 3; i++)
         {
             out.data[p*3 + i] = static_cast<unsigned char>(c[i]);
@@ -148,6 +150,7 @@ int main(int argc, char* argv[])
     {
         cout << "\t" << int(c[0]) << ' ' << int(c[1]) << ' ' << int(c[2]) << endl;
     }
+    cout << "SSE: " << SSE << endl;
     auto end = chrono::steady_clock::now();
     chrono::duration<double> elapsed = end - start;
     cout << "Runtime: " << elapsed.count() << " seconds." << endl;
