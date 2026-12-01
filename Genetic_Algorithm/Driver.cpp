@@ -28,7 +28,7 @@ int main(int argc, char* argv[])
     const int generations = 60;
     const int elite = 2;
     const int tournament_size = 3;
-    const double mutation_rate = 3;
+    const double mutation_rate = 0.25;
     const float mutation_scale = 20.0f;
     const int sample_size = 4000;
 
