@@ -1,0 +1,18 @@
+Disclosure:
+Generative AI created by OpenAI (ChatGPT) was used in the creation of tis algorithm.  It was used for resarch, guidance, and code cleanup.
+
+Additionally, stb_image.h and stb_image_write.h were not created by this team, but were found online ofr image processing. 
+
+The following instructions assume you are using a Windows machine
+
+Code Usage
+1) Have in your folder: main.cpp, stb_image.h, stb_image_write.h, and your desired image as a png.
+2) Edit line 245 to declare your image's name and save.
+3) In Powershell, access the folder
+4) Run the following command 
+    g++ -std=c++11 -O2 main.cpp -o kmeans.exe
+
+    .\kmeans.exe
+
+5) Select the desired mode and K value if applicable
+6) view the results and newly created "segmented_image.png"
